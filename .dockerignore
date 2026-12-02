@@ -1,0 +1,17 @@
+.venv
+venv
+__pycache__
+*.py[cod]
+*.log
+.env
+.git
+.gitignore
+.idea
+.vscode
+data
+tests
+README.md
+DEPLOY_RENDER.md
+*.bat
+docker-compose.yml
+render.yaml

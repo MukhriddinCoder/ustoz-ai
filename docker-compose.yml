@@ -1,0 +1,14 @@
+services:
+  ustoz-ai:
+    build: .
+    container_name: ustoz-ai
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "10000:10000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      TZ: Asia/Tashkent
+      PORT: "10000"

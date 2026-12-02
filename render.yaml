@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: ustoz-ai
+    runtime: docker
+    plan: 0.5c-512mb
+    region: frankfurt
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DAILY_LIMIT
+        value: "5"
+      - key: MAX_IMAGES
+        value: "6"
+      - key: OPENROUTER_TEXT_MODEL
+        value: google/gemini-3.5-flash
+      - key: OPENROUTER_VISION_MODEL
+        value: google/gemini-3.5-flash
+      - key: OPENROUTER_IMAGE_MODEL
+        value: google/gemini-3.1-flash-image
+      - key: AI_IMAGES_ENABLED
+        value: "false"
+      - key: REQUEST_TIMEOUT
+        value: "240"
+      - key: BOT_NAME
+        value: Ustoz AI
+      - key: SITE_URL
+        value: https://t.me/ustoz_ai
+      - key: TIMEZONE
+        value: Asia/Tashkent
+      - key: LOG_LEVEL
+        value: INFO
+    disk:
+      name: ustoz-data
+      mountPath: /app/data
+      sizeGB: 1
